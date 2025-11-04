@@ -59,11 +59,17 @@ class FacebookStoryPublisher:
             }
             
             response_init = requests.post(endpoint_init, params=params_init, timeout=30)
-            self._log_response(response_init, "Iniciar Sesión")
             
             if response_init.status_code != 200:
                 logger.error(f"   ❌ Error en paso 1: {response_init.status_code}")
+                try:
+                    error_detail = response_init.json()
+                    logger.error(f"   📄 Detalle del error: {json.dumps(error_detail, indent=2)}")
+                except:
+                    logger.error(f"   📄 Respuesta raw: {response_init.text[:500]}")
                 return False
+            
+            self._log_response(response_init, "Iniciar Sesión")
             
             init_data = response_init.json()
             upload_url = init_data.get('upload_url')
@@ -88,6 +94,8 @@ class FacebookStoryPublisher:
                 return False
             
             media_content = media_response.content
+            logger.info(f"   📦 Tamaño del archivo: {len(media_content)} bytes ({len(media_content)/1024/1024:.2f} MB)")
+            logger.info(f"   🔗 Upload URL: {upload_url[:100]}...")
             
             # Subir el contenido
             upload_headers = {
@@ -101,11 +109,17 @@ class FacebookStoryPublisher:
                 data=media_content,
                 timeout=300
             )
-            self._log_response(response_upload, "Subir Archivo")
             
             if response_upload.status_code != 200:
                 logger.error(f"   ❌ Error en paso 2: {response_upload.status_code}")
+                try:
+                    error_detail = response_upload.json()
+                    logger.error(f"   📄 Detalle del error: {json.dumps(error_detail, indent=2)}")
+                except:
+                    logger.error(f"   📄 Respuesta raw: {response_upload.text[:500]}")
                 return False
+            
+            self._log_response(response_upload, "Subir Archivo")
             
             # PASO 3: Finalizar y publicar
             logger.info("   Paso 3/3: Finalizando y publicando...")
@@ -117,13 +131,17 @@ class FacebookStoryPublisher:
             }
             
             response_finish = requests.post(endpoint_finish, params=params_finish, timeout=30)
-            self._log_response(response_finish, "Finalizar y Publicar")
             
             if response_finish.status_code == 200:
                 logger.info("   ✅ Story publicada exitosamente en Facebook")
                 return True
             else:
                 logger.error(f"   ❌ Error en paso 3: {response_finish.status_code}")
+                try:
+                    error_detail = response_finish.json()
+                    logger.error(f"   📄 Detalle del error: {json.dumps(error_detail, indent=2)}")
+                except:
+                    logger.error(f"   📄 Respuesta raw: {response_finish.text[:500]}")
                 return False
             
         except requests.exceptions.Timeout:
