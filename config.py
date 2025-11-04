@@ -14,7 +14,7 @@ class Config:
     
     # Credenciales de Facebook/Instagram
     # IMPORTANTE: En producción, usa variables de entorno o un archivo .env
-    FACEBOOK_ACCESS_TOKEN = os.getenv('FB_ACCESS_TOKEN', 'EAAc6rRGsknUBP1uuj3eh64AyJzuMLK9vgEqhCi1ZCkXkIzQpPkkkkZAZBKyDAP0DFZBViX9pX8RhzX963PNiajeMW3ZByTJS3zmkfpiGTSoB8fWDU47HBrUSMVG2DXIjBz7duUEXWtn42zMjSe6phrgKXPRMY2LCT20fZCZBl13DbMlMubKtGxZA8Yy4PUo32W3ZA2f9acOVbhQaszQEaG3qZBkHEZD')
+    FACEBOOK_ACCESS_TOKEN = os.getenv('FB_ACCESS_TOKEN', 'EAAc6rRGsknUBP2u1mAVJ5r4ZCgMN2XmEFOOXw2cfpbgkZCsPbN0I8A8zUWxaFFomF04L7S6nZAysHWp4iIew1fqQZBvATSFgaDbbvFSQRxCZBUouquHfOKjgiaUZCbvEPmggRGy4VLWdcikYsFooWdpxyS7LEYTb9ZA4zZCL85ZB60DIsE8g8FhZCkgAjkHVo1iEBITWZCiprWRWJCzd25RDW6I1YfsOFUX90NCw8Y3d9IIpkZBAkKcQ8SMYPfCfqwZDZD')
     
     # IDs de cuentas (formato: {username: id})
     FACEBOOK_PAGES = {
