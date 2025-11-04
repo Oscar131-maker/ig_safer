@@ -76,8 +76,13 @@ class FacebookStoryPublisher:
             # PASO 2: Subir el archivo
             logger.info(f"   Paso 2/3: Subiendo archivo (ID: {video_id})...")
             
-            # Descargar el contenido del media
-            media_response = requests.get(media_url, timeout=60)
+            # Descargar el contenido del media (con SSL verification deshabilitado si falla)
+            try:
+                media_response = requests.get(media_url, timeout=60, verify=True)
+            except requests.exceptions.SSLError:
+                logger.warning("   ⚠️  Error SSL, reintentando sin verificación...")
+                media_response = requests.get(media_url, timeout=60, verify=False)
+            
             if media_response.status_code != 200:
                 logger.error(f"   ❌ Error descargando media: {media_response.status_code}")
                 return False
