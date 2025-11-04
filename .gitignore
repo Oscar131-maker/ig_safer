@@ -1,0 +1,60 @@
+# Archivos de configuración con credenciales
+.env
+config_local.py
+
+# Logs
+logs/
+*.log
+
+# Archivos de estado
+scheduler_state.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Excel temporales
+~$*.xlsx
+.~lock.*
+
+modules_funcionales_no_tocar/
+
+# Datos sensibles (opcional, descomentar si no quieres versionar los Excel)
+# data/fb/*.xlsx
+# data/ig/*.xlsx
