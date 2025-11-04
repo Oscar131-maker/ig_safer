@@ -40,7 +40,7 @@ class Config:
     
     # Archivos Excel para INSTAGRAM
     INSTAGRAM_EXCEL_FILES = [
-        'data/ig/stories_oscarwebmaster_nov_ig.xlsx',
+        #'data/ig/stories_oscarwebmaster_nov_ig.xlsx',
         # 'data/ig/stories_oscarwebmaster_dic_ig.xlsx',  # Descomenta para activar
         # 'data/ig/otro_archivo_ig.xlsx',
     ]
