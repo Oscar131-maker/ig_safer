@@ -241,8 +241,13 @@ class ContentScheduler:
             logger.error(f"\n\n❌ Error fatal en scheduler: {str(e)}")
     
     def _get_story_id(self, story: Dict) -> str:
-        """Genera un ID único para una story"""
-        return f"{story['platform']}_{story['cuenta']}_{story['row_index']}_{story['scheduled_datetime'].isoformat()}"
+        """Genera un ID único para una story basado en contenido, no en posición"""
+        # Usar cuenta, media URL y fecha/hora programada como ID único
+        # Esto evita duplicados incluso si cambia el orden en el Excel
+        media_url = story.get('media_url', '')
+        cuenta = story.get('cuenta', '')
+        scheduled = story['scheduled_datetime'].isoformat()
+        return f"{story['platform']}_{cuenta}_{media_url}_{scheduled}"
     
     def _load_state(self) -> Dict:
         """Carga el estado de stories publicadas"""

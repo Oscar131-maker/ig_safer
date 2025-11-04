@@ -40,7 +40,7 @@ class Config:
     
     # Archivos Excel para INSTAGRAM
     INSTAGRAM_EXCEL_FILES = [
-        #'data/ig/stories_oscarwebmaster_nov_ig.xlsx',
+        'data/ig/stories_oscarwebmaster_nov_ig.xlsx',
         # 'data/ig/stories_oscarwebmaster_dic_ig.xlsx',  # Descomenta para activar
         # 'data/ig/otro_archivo_ig.xlsx',
     ]
@@ -60,7 +60,12 @@ class Config:
     RETRY_DELAY = 5  # segundos
     
     # Configuración de logs
-    LOG_DIR = os.path.join(os.path.dirname(__file__), 'logs')
+    # En Railway, usar volumen persistente si está disponible
+    VOLUME_PATH = os.getenv('RAILWAY_VOLUME_MOUNT_PATH', '')
+    if VOLUME_PATH:
+        LOG_DIR = os.path.join(VOLUME_PATH, 'logs')
+    else:
+        LOG_DIR = os.path.join(os.path.dirname(__file__), 'logs')
     LOG_FILE = os.path.join(LOG_DIR, 'automation.log')
     
     # Tiempo de espera entre publicaciones (segundos)

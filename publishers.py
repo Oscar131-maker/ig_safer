@@ -65,6 +65,11 @@ class FacebookStoryPublisher:
                 try:
                     error_detail = response_init.json()
                     logger.error(f"   📄 Detalle del error: {json.dumps(error_detail, indent=2)}")
+                    
+                    # Detectar rate limit
+                    if error_detail.get('error', {}).get('code') == 4:
+                        logger.warning("   ⏳ Rate limit alcanzado. Esperando 5 minutos...")
+                        time.sleep(300)  # Esperar 5 minutos
                 except:
                     logger.error(f"   📄 Respuesta raw: {response_init.text[:500]}")
                 return False

@@ -146,6 +146,37 @@ def show_status():
         if len(pending) > 5:
             print(f"   ... y {len(pending) - 5} más")
 
+def clean_old_state():
+    """Limpia stories antiguas del estado (más de 7 días)"""
+    print("\n🧹 Limpiando estado de stories antiguas...")
+    
+    scheduler = ContentScheduler()
+    from datetime import datetime, timedelta
+    import pytz
+    
+    now = datetime.now(pytz.timezone(Config.TIMEZONE))
+    cutoff_date = now - timedelta(days=7)
+    
+    original_count = len(scheduler.published_stories)
+    cleaned_count = 0
+    
+    # Filtrar stories antiguas
+    new_state = {}
+    for story_id, story_data in scheduler.published_stories.items():
+        published_at = datetime.fromisoformat(story_data.get('published_at', ''))
+        if published_at > cutoff_date:
+            new_state[story_id] = story_data
+        else:
+            cleaned_count += 1
+    
+    scheduler.published_stories = new_state
+    scheduler._save_state()
+    
+    print(f"✅ Limpieza completada:")
+    print(f"   Stories originales: {original_count}")
+    print(f"   Stories eliminadas: {cleaned_count}")
+    print(f"   Stories restantes: {len(new_state)}")
+
 def main():
     """Función principal"""
     parser = argparse.ArgumentParser(
@@ -164,7 +195,7 @@ Ejemplos de uso:
     
     parser.add_argument(
         'command',
-        choices=['run', 'continuous', 'test', 'status', 'reset'],
+        choices=['run', 'continuous', 'test', 'status', 'reset', 'clean'],
         help='Comando a ejecutar'
     )
     
@@ -206,6 +237,8 @@ Ejemplos de uso:
             show_status()
         elif args.command == 'reset':
             reset_state()
+        elif args.command == 'clean':
+            clean_old_state()
     except KeyboardInterrupt:
         print("\n\n👋 Aplicación detenida por el usuario")
         sys.exit(0)
