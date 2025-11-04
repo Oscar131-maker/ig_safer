@@ -100,7 +100,8 @@ class FacebookStoryPublisher:
             # Subir el contenido
             upload_headers = {
                 'Authorization': f'OAuth {self.access_token}',
-                'file_offset': '0'
+                'offset': '0',
+                'file_size': str(len(media_content))
             }
             
             response_upload = requests.post(
