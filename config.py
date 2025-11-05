@@ -12,17 +12,46 @@ class Config:
     # Versión de Graph API
     GRAPH_API_VERSION = 'v24.0'
     
-    # Credenciales de Facebook/Instagram
-    # IMPORTANTE: En producción, usa variables de entorno o un archivo .env
-    FACEBOOK_ACCESS_TOKEN = os.getenv('FB_ACCESS_TOKEN', 'EAAc6rRGsknUBPz0k1YIpymS5pkGTvR2AOVZBTkoff3hQygAiKa5LN1WMj6pKJeyDvlgjkEjPIT5buw6vvpeze4EL76xKZBMdXkd4EKjZATHP3Feo9zHoAPna8GreXZAQkMnIFsWTEzRHtS8vNDJQ6nB3ZBTQaXtjq41LXujZCZBugYTNDeNyYuwZCladVazvgWZB1ZBQfpWG2QwRLlLumk2NdVwuzXAmiY1xJ9Oi26hgNKBSIqgscv6BnqRQZDZD')
+    # ============================================================================
+    # CREDENCIALES POR CUENTA
+    # ============================================================================
+    # Cada cuenta (Facebook Page o Instagram) tiene su propio access_token e id
+    # El 'name' debe coincidir EXACTAMENTE con el valor en la columna "Cuenta" del Excel
     
-    # IDs de cuentas (formato: {username: id})
+    # Páginas de Facebook
+    # Formato: 'Nombre en Excel': {'id': 'page_id', 'access_token': 'token'}
     FACEBOOK_PAGES = {
-        'Oscar Muñoz': '109786584688812',  # Ejemplo - actualiza con tus IDs reales
+        'Woz': {
+            'id': '107882962168029',
+            'access_token': 'EAAc6rRGsknUBP0vGNFeE4H9cGkGhgDtxFZBFjab1uP3BlBGq0Itix5VNuSkLBbzUwMmLVJuPKz90unA6HAjXRbENQxbE1IphK0B8UGTCIMZAoDjAgDdVs4AYxZCh2MGQE8A7erfVEcrXL7S0aLlB0ZAVQNaZBG9LAWGRI7erYLhDTpbctaugHaIvfOUvIBCNkqpot5ymRKLYhoxKzzpJdsv7C4tJcdOlpvbzFKkan1SvvHBg0wzH2FQZDZD'
+        },
+        'Oscar Muñoz': {
+            'id': '109786584688812',
+            'access_token': 'EAAc6rRGsknUBPz0k1YIpymS5pkGTvR2AOVZBTkoff3hQygAiKa5LN1WMj6pKJeyDvlgjkEjPIT5buw6vvpeze4EL76xKZBMdXkd4EKjZATHP3Feo9zHoAPna8GreXZAQkMnIFsWTEzRHtS8vNDJQ6nB3ZBTQaXtjq41LXujZCZBugYTNDeNyYuwZCladVazvgWZB1ZBQfpWG2QwRLlLumk2NdVwuzXAmiY1xJ9Oi26hgNKBSIqgscv6BnqRQZDZD'
+        },
+        'Seraphine': {
+            'id': '103363914913483',
+            'access_token': 'EAAc6rRGsknUBP0N9cnYWXCtsZCOiCBkajsCQiq9fqbNDEI6W6ZBnIbsVPOnGQnZCIIsKOBv0VTtKiMLPwBdx7gibND3GgXBxZCMEVJc7Jecn7NtWeyc1alvN5thAL1oWZCDPVg83yGRQT5AFPs4J3v09zdXhS41eEZARZAURnVKZBbSQRkOuKFYSfhf3olULUhr97WkZA5joUifg1WYNAeEwt7HyPPuF45KXYiKS8ZBqyKNEnhHPi4chbm6QZDZD'
+        },
+        'Vincire': {
+            'id': '575851738941026',
+            'access_token': 'EAAc6rRGsknUBP2uM4ZCbH4z1v6cXweRjqk5zsyZBBwMRqZAodhE2rQlO0RwzIGdIpx3Hx21ZBsyfHSJfdTsCpPr2ANz61hI95h0Th4WgBv8VR4MNAFAPF15nobbY2cMI90xbh37RcWNM76ftLe03rCYLZAdlOGlANmk1cAQSELceMW8IkWW4v2MVTGUBqNFEddO7rTSrFPxbJsGlmV7VtaZCD2z9N96OJdQfdNCg3mRTVaCyeKsDfRtf0ZD'
+        },
+        # Agrega más páginas aquí según necesites
     }
     
+    # Cuentas de Instagram
+    # Formato: 'username': {'id': 'instagram_account_id', 'access_token': 'token'}
     INSTAGRAM_ACCOUNTS = {
-        'oscar.webmaster': '17841457406429883',  # Ejemplo - actualiza con tus IDs reales
+        'oscar.webmaster': {
+            'id': '17841457406429883',
+            'access_token': 'EAAc6rRGsknUBPz0k1YIpymS5pkGTvR2AOVZBTkoff3hQygAiKa5LN1WMj6pKJeyDvlgjkEjPIT5buw6vvpeze4EL76xKZBMdXkd4EKjZATHP3Feo9zHoAPna8GreXZAQkMnIFsWTEzRHtS8vNDJQ6nB3ZBTQaXtjq41LXujZCZBugYTNDeNyYuwZCladVazvgWZB1ZBQfpWG2QwRLlLumk2NdVwuzXAmiY1xJ9Oi26hgNKBSIqgscv6BnqRQZDZD'
+        },
+        'vincire.agency': {
+            'id': '17841472581955482',
+            'access_token': 'EAAc6rRGsknUBP2uM4ZCbH4z1v6cXweRjqk5zsyZBBwMRqZAodhE2rQlO0RwzIGdIpx3Hx21ZBsyfHSJfdTsCpPr2ANz61hI95h0Th4WgBv8VR4MNAFAPF15nobbY2cMI90xbh37RcWNM76ftLe03rCYLZAdlOGlANmk1cAQSELceMW8IkWW4v2MVTGUBqNFEddO7rTSrFPxbJsGlmV7VtaZCD2z9N96OJdQfdNCg3mRTVaCyeKsDfRtf0ZD'
+        },
+        # Agrega más cuentas de Instagram aquí
     }
     
     # ============================================================================
@@ -76,33 +105,67 @@ class Config:
     VIDEO_MAX_WAIT_TIME = 300  # 5 minutos máximo
     
     @classmethod
-    def get_facebook_page_id(cls, username: str) -> str:
-        """Obtiene el ID de página de Facebook por username"""
-        page_id = cls.FACEBOOK_PAGES.get(username)
-        if not page_id:
-            raise ValueError(f"No se encontró ID de página de Facebook para el usuario: {username}")
-        return page_id
+    def get_facebook_page_id(cls, page_name: str) -> str:
+        """Obtiene el ID de página de Facebook por nombre"""
+        page_data = cls.FACEBOOK_PAGES.get(page_name)
+        if not page_data:
+            raise ValueError(f"No se encontró configuración de página de Facebook para: {page_name}")
+        return page_data['id']
+    
+    @classmethod
+    def get_facebook_access_token(cls, page_name: str) -> str:
+        """Obtiene el access token de una página de Facebook por nombre"""
+        page_data = cls.FACEBOOK_PAGES.get(page_name)
+        if not page_data:
+            raise ValueError(f"No se encontró configuración de página de Facebook para: {page_name}")
+        return page_data['access_token']
     
     @classmethod
     def get_instagram_account_id(cls, username: str) -> str:
         """Obtiene el ID de cuenta de Instagram por username"""
-        account_id = cls.INSTAGRAM_ACCOUNTS.get(username)
-        if not account_id:
-            raise ValueError(f"No se encontró ID de cuenta de Instagram para el usuario: {username}")
-        return account_id
+        account_data = cls.INSTAGRAM_ACCOUNTS.get(username)
+        if not account_data:
+            raise ValueError(f"No se encontró configuración de cuenta de Instagram para: {username}")
+        return account_data['id']
+    
+    @classmethod
+    def get_instagram_access_token(cls, username: str) -> str:
+        """Obtiene el access token de una cuenta de Instagram por username"""
+        account_data = cls.INSTAGRAM_ACCOUNTS.get(username)
+        if not account_data:
+            raise ValueError(f"No se encontró configuración de cuenta de Instagram para: {username}")
+        return account_data['access_token']
     
     @classmethod
     def validate_config(cls) -> bool:
         """Valida que la configuración esté completa"""
-        # Validar que el token no esté vacío y tenga una longitud mínima
-        if not cls.FACEBOOK_ACCESS_TOKEN or len(cls.FACEBOOK_ACCESS_TOKEN) < 50:
-            print("⚠️  ADVERTENCIA: Token de acceso no configurado o inválido")
-            return False
-        
         # Validar que haya al menos una página o cuenta configurada
         if not cls.FACEBOOK_PAGES and not cls.INSTAGRAM_ACCOUNTS:
             print("⚠️  ADVERTENCIA: No hay páginas de Facebook ni cuentas de Instagram configuradas")
             return False
+        
+        # Validar que cada cuenta tenga id y access_token
+        for page_name, page_data in cls.FACEBOOK_PAGES.items():
+            if not isinstance(page_data, dict):
+                print(f"⚠️  ADVERTENCIA: Configuración inválida para página '{page_name}'")
+                return False
+            if not page_data.get('id') or not page_data.get('access_token'):
+                print(f"⚠️  ADVERTENCIA: Falta 'id' o 'access_token' para página '{page_name}'")
+                return False
+            if len(page_data['access_token']) < 50:
+                print(f"⚠️  ADVERTENCIA: Token inválido para página '{page_name}'")
+                return False
+        
+        for username, account_data in cls.INSTAGRAM_ACCOUNTS.items():
+            if not isinstance(account_data, dict):
+                print(f"⚠️  ADVERTENCIA: Configuración inválida para cuenta IG '{username}'")
+                return False
+            if not account_data.get('id') or not account_data.get('access_token'):
+                print(f"⚠️  ADVERTENCIA: Falta 'id' o 'access_token' para cuenta IG '{username}'")
+                return False
+            if len(account_data['access_token']) < 50:
+                print(f"⚠️  ADVERTENCIA: Token inválido para cuenta IG '{username}'")
+                return False
         
         # Crear directorios necesarios
         os.makedirs(cls.LOG_DIR, exist_ok=True)

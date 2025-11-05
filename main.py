@@ -84,27 +84,48 @@ def test_connection():
     import requests
     from config import Config
     
-    # Probar Facebook
-    print("📘 Facebook:")
-    try:
-        url = f"https://graph.facebook.com/{Config.GRAPH_API_VERSION}/me"
-        params = {'access_token': Config.FACEBOOK_ACCESS_TOKEN}
-        response = requests.get(url, params=params, timeout=10)
-        
-        if response.status_code == 200:
-            data = response.json()
-            print(f"   ✅ Conectado como: {data.get('name', 'N/A')}")
-            print(f"   ID: {data.get('id', 'N/A')}")
-        else:
-            print(f"   ❌ Error: {response.status_code}")
-            print(f"   {response.text}")
-    except Exception as e:
-        print(f"   ❌ Error: {str(e)}")
+    # Probar cada página de Facebook
+    print("📘 Facebook Pages:")
+    for page_name, page_data in Config.FACEBOOK_PAGES.items():
+        print(f"\n   Probando: {page_name}")
+        try:
+            url = f"https://graph.facebook.com/{Config.GRAPH_API_VERSION}/{page_data['id']}"
+            params = {'access_token': page_data['access_token'], 'fields': 'name,id'}
+            response = requests.get(url, params=params, timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                print(f"      ✅ Conectado: {data.get('name', 'N/A')}")
+                print(f"      ID: {data.get('id', 'N/A')}")
+            else:
+                print(f"      ❌ Error: {response.status_code}")
+                print(f"      {response.text[:200]}")
+        except Exception as e:
+            print(f"      ❌ Error: {str(e)}")
     
-    print("\n📊 Cuentas configuradas:")
+    # Probar cada cuenta de Instagram
+    print("\n\n📷 Instagram Accounts:")
+    for username, account_data in Config.INSTAGRAM_ACCOUNTS.items():
+        print(f"\n   Probando: {username}")
+        try:
+            url = f"https://graph.facebook.com/{Config.GRAPH_API_VERSION}/{account_data['id']}"
+            params = {'access_token': account_data['access_token'], 'fields': 'username,id'}
+            response = requests.get(url, params=params, timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                print(f"      ✅ Conectado: @{data.get('username', 'N/A')}")
+                print(f"      ID: {data.get('id', 'N/A')}")
+            else:
+                print(f"      ❌ Error: {response.status_code}")
+                print(f"      {response.text[:200]}")
+        except Exception as e:
+            print(f"      ❌ Error: {str(e)}")
+    
+    print("\n\n📊 Resumen de cuentas configuradas:")
     print(f"   Facebook: {len(Config.FACEBOOK_PAGES)} páginas")
-    for username in Config.FACEBOOK_PAGES:
-        print(f"      - {username}")
+    for page_name in Config.FACEBOOK_PAGES:
+        print(f"      - {page_name}")
     print(f"   Instagram: {len(Config.INSTAGRAM_ACCOUNTS)} cuentas")
     for username in Config.INSTAGRAM_ACCOUNTS:
         print(f"      - {username}")

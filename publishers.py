@@ -23,9 +23,9 @@ class FacebookStoryPublisher:
         Inicializa el publicador de Facebook
         
         Args:
-            access_token: Token de acceso de Facebook (opcional, usa config por defecto)
+            access_token: Token de acceso de Facebook (opcional, se obtiene por cuenta)
         """
-        self.access_token = access_token or Config.FACEBOOK_ACCESS_TOKEN
+        self.access_token = access_token  # Se asignará dinámicamente por cuenta
         self.graph_api_version = Config.GRAPH_API_VERSION
         self.base_url = f'https://graph.facebook.com/{self.graph_api_version}'
         self.rate_limit_wait_time = 300  # 5 minutos por defecto
@@ -43,11 +43,16 @@ class FacebookStoryPublisher:
             True si se publicó exitosamente, False en caso contrario
         """
         try:
-            page_id = Config.get_facebook_page_id(story_data['cuenta'])
+            # Obtener credenciales específicas de esta cuenta
+            page_name = story_data['cuenta']
+            page_id = Config.get_facebook_page_id(page_name)
+            self.access_token = Config.get_facebook_access_token(page_name)
+            
             media_url = story_data['media_urls'][0]  # Tomar la primera URL
             media_type = story_data['media_type']
             
-            logger.info(f"📤 Publicando Story en Facebook para cuenta: {story_data['cuenta']}")
+            logger.info(f"📤 Publicando Story en Facebook para cuenta: {page_name}")
+            logger.info(f"   Página ID: {page_id}")
             logger.info(f"   Tipo: {media_type}, URL: {media_url}")
             
             # Usar el flujo correcto según el tipo de media
@@ -614,9 +619,9 @@ class InstagramStoryPublisher:
         Inicializa el publicador de Instagram
         
         Args:
-            access_token: Token de acceso (opcional, usa config por defecto)
+            access_token: Token de acceso (opcional, se obtiene por cuenta)
         """
-        self.access_token = access_token or Config.FACEBOOK_ACCESS_TOKEN
+        self.access_token = access_token  # Se asignará dinámicamente por cuenta
         self.graph_api_version = Config.GRAPH_API_VERSION
         self.rate_limit_wait_time = 300  # 5 minutos por defecto
     
@@ -631,11 +636,16 @@ class InstagramStoryPublisher:
             True si se publicó exitosamente, False en caso contrario
         """
         try:
-            account_id = Config.get_instagram_account_id(story_data['cuenta'])
+            # Obtener credenciales específicas de esta cuenta
+            username = story_data['cuenta']
+            account_id = Config.get_instagram_account_id(username)
+            self.access_token = Config.get_instagram_access_token(username)
+            
             media_url = story_data['media_urls'][0]  # Tomar la primera URL
             media_type = story_data['media_type']
             
-            logger.info(f"📤 Publicando Story en Instagram para cuenta: {story_data['cuenta']}")
+            logger.info(f"📤 Publicando Story en Instagram para cuenta: {username}")
+            logger.info(f"   Account ID: {account_id}")
             logger.info(f"   Tipo: {media_type}, URL: {media_url}")
             
             base_url = f'https://graph.facebook.com/{self.graph_api_version}/{account_id}'
