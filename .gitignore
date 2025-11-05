@@ -54,6 +54,7 @@ desktop.ini
 .~lock.*
 
 modules_funcionales_no_tocar/
+.MEJORAS_IMPLEMENTADAS.md
 
 # Datos sensibles (opcional, descomentar si no quieres versionar los Excel)
 # data/fb/*.xlsx

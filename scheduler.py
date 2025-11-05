@@ -244,7 +244,8 @@ class ContentScheduler:
         """Genera un ID único para una story basado en contenido, no en posición"""
         # Usar cuenta, media URL y fecha/hora programada como ID único
         # Esto evita duplicados incluso si cambia el orden en el Excel
-        media_url = story.get('media_url', '')
+        media_urls = story.get('media_urls', [])
+        media_url = media_urls[0] if media_urls else ''
         cuenta = story.get('cuenta', '')
         scheduled = story['scheduled_datetime'].isoformat()
         return f"{story['platform']}_{cuenta}_{media_url}_{scheduled}"

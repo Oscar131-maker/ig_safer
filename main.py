@@ -163,11 +163,22 @@ def clean_old_state():
     # Filtrar stories antiguas
     new_state = {}
     for story_id, story_data in scheduler.published_stories.items():
-        published_at = datetime.fromisoformat(story_data.get('published_at', ''))
-        if published_at > cutoff_date:
+        try:
+            published_at_str = story_data.get('published_at')
+            if not published_at_str:
+                # Si no tiene fecha, mantenerla por seguridad
+                new_state[story_id] = story_data
+                continue
+            
+            published_at = datetime.fromisoformat(published_at_str)
+            if published_at > cutoff_date:
+                new_state[story_id] = story_data
+            else:
+                cleaned_count += 1
+        except (ValueError, TypeError) as e:
+            # Si hay error parseando la fecha, mantener la story por seguridad
+            print(f"⚠️  Error procesando story {story_id}: {str(e)}")
             new_state[story_id] = story_data
-        else:
-            cleaned_count += 1
     
     scheduler.published_stories = new_state
     scheduler._save_state()

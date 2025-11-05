@@ -14,7 +14,7 @@ class Config:
     
     # Credenciales de Facebook/Instagram
     # IMPORTANTE: En producción, usa variables de entorno o un archivo .env
-    FACEBOOK_ACCESS_TOKEN = os.getenv('FB_ACCESS_TOKEN', 'EAAc6rRGsknUBP2u1mAVJ5r4ZCgMN2XmEFOOXw2cfpbgkZCsPbN0I8A8zUWxaFFomF04L7S6nZAysHWp4iIew1fqQZBvATSFgaDbbvFSQRxCZBUouquHfOKjgiaUZCbvEPmggRGy4VLWdcikYsFooWdpxyS7LEYTb9ZA4zZCL85ZB60DIsE8g8FhZCkgAjkHVo1iEBITWZCiprWRWJCzd25RDW6I1YfsOFUX90NCw8Y3d9IIpkZBAkKcQ8SMYPfCfqwZDZD')
+    FACEBOOK_ACCESS_TOKEN = os.getenv('FB_ACCESS_TOKEN', 'EAAc6rRGsknUBPz0k1YIpymS5pkGTvR2AOVZBTkoff3hQygAiKa5LN1WMj6pKJeyDvlgjkEjPIT5buw6vvpeze4EL76xKZBMdXkd4EKjZATHP3Feo9zHoAPna8GreXZAQkMnIFsWTEzRHtS8vNDJQ6nB3ZBTQaXtjq41LXujZCZBugYTNDeNyYuwZCladVazvgWZB1ZBQfpWG2QwRLlLumk2NdVwuzXAmiY1xJ9Oi26hgNKBSIqgscv6BnqRQZDZD')
     
     # IDs de cuentas (formato: {username: id})
     FACEBOOK_PAGES = {
@@ -94,8 +94,14 @@ class Config:
     @classmethod
     def validate_config(cls) -> bool:
         """Valida que la configuración esté completa"""
-        if cls.FACEBOOK_ACCESS_TOKEN == 'TU_TOKEN_AQUI':
-            print("⚠️  ADVERTENCIA: Debes configurar tu token de acceso en config.py")
+        # Validar que el token no esté vacío y tenga una longitud mínima
+        if not cls.FACEBOOK_ACCESS_TOKEN or len(cls.FACEBOOK_ACCESS_TOKEN) < 50:
+            print("⚠️  ADVERTENCIA: Token de acceso no configurado o inválido")
+            return False
+        
+        # Validar que haya al menos una página o cuenta configurada
+        if not cls.FACEBOOK_PAGES and not cls.INSTAGRAM_ACCOUNTS:
+            print("⚠️  ADVERTENCIA: No hay páginas de Facebook ni cuentas de Instagram configuradas")
             return False
         
         # Crear directorios necesarios
